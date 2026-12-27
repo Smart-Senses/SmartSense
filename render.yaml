@@ -12,7 +12,7 @@ services:
       - key: PORT
         value: 10000
       - key: CORS_ORIGIN
-        value: https://your-vercel-domain.vercel.app
+        value: https://smartsense-one.vercel.app
       - key: DATA_FILE
         value: ./data/smartsense.json
       - key: SIMULATION_INTERVAL_MS

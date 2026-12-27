@@ -2,6 +2,9 @@
 
 **One Dashboard. Multiple Devices. Smarter Patient Monitoring.**
 
+- **GitHub Repository:** https://github.com/Smart-Senses/SmartSense
+- **Live Frontend (Vercel):** https://smartsense-one.vercel.app
+
 SmartSense is a full-stack clinical monitoring web platform built around the architecture in `SmartSense In short.pdf` (BIT Mesra, Off Campus Patna — Rishav Raj, Roll No. `BTECH/15061/26`, mentored by Dr. R. S. Pandey). It unifies three bedside modules onto one centralized nursing dashboard and real-time alert feed:
 
 1. **DripSense (IV Infusion Monitoring)** — Non-invasive drop-rate and gravimetric volume monitoring combining an optical IR drop sensor with a 24-bit ADC load cell (**Sensor Fusion**) to classify infusions (`Starting`, `Normal`, `Abnormal`, `Stopped`, `Near Empty`, `Completed`) while remaining isolated outside the sterile fluid path.
@@ -142,16 +145,17 @@ You can deploy either via the included [`render.yaml`](./render.yaml) Blueprint 
 4. Add **Environment Variables**:
    - `NODE_ENV` = `production`
    - `PORT` = `10000` (Render also assigns `$PORT` automatically)
-   - `CORS_ORIGIN` = your Vercel frontend URL (e.g., `https://smartsense-web.vercel.app`; comma-separate multiple URLs if you also allow preview domains)
+   - `CORS_ORIGIN` = `https://smartsense-one.vercel.app` (comma-separate multiple URLs if you also allow preview domains)
    - `DATA_FILE` = `./data/smartsense.json`
    - `SIMULATION_INTERVAL_MS` = `6000`
 5. *(Optional for durable persistence)* Attach a **Render Persistent Disk** mounted at `/opt/render/project/src/backend/data` (or set `DATA_FILE` to your disk mount path) so pilot submissions and custom beds survive container restarts.
 6. Deploy and verify `https://<your-render-service>.onrender.com/api/health` returns `{"status":"ok",...}`.
 
-### Step 2: Deploy Frontend on Vercel
+### Step 2: Connect Frontend on Vercel to Render
 
-1. Import `Smart-Senses/SmartSense` in [Vercel](https://vercel.com/new) (or use Vercel CLI from `frontend/`).
-2. Set **Root Directory** to `frontend` (Next.js is auto-detected via [`frontend/vercel.json`](./frontend/vercel.json)).
-3. Set Environment Variable:
-   - `NEXT_PUBLIC_API_URL` = `https://<your-render-service>.onrender.com`
-4. Deploy (or redeploy after updating `NEXT_PUBLIC_API_URL` so the Next.js client bundle receives the live Render URL).
+The frontend is already deployed at **https://smartsense-one.vercel.app**. Once your Render backend URL is live:
+
+1. Open the **smartsense** project in [Vercel](https://vercel.com/algospider/smartsense/settings/environment-variables) (or run `npx vercel env add NEXT_PUBLIC_API_URL production` inside `frontend/`).
+2. Set:
+   - `NEXT_PUBLIC_API_URL` = `https://<your-render-service>.onrender.com` (no trailing slash)
+3. Redeploy Vercel (`npx vercel deploy --prod --project smartsense` inside `frontend/`, or click **Redeploy** in the Vercel dashboard) so the production Next.js client bundle points to your Render API.
